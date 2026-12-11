@@ -41,7 +41,9 @@ func init() {
 				{Key: "home", Env: "SUPERSET_HOME", Help: "Superset state dir, whose existence is what proves Superset is installed here (default ~/.superset)", Default: supersetStateDir},
 			},
 		},
-		Skills: Skills,
+		Skills:  Skills,
+		Catalog: setupCatalog{},
+		Setup:   setupDeclaration(),
 	})
 }
 
