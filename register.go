@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	contracts "github.com/Herrscherd/herrscher-contracts"
+	"github.com/Herrscherd/herrscher-contracts/plugin"
 )
 
 //go:embed skills
@@ -32,7 +33,7 @@ var ErrNotDirectory = errors.New("superset home is not a directory")
 var ErrUnsupportedHome = errors.New("only ~ and ~/ are expanded in the superset home")
 
 func init() {
-	contracts.Register(contracts.Plugin{
+	plugin.Register(plugin.Plugin{
 		Manifest: contracts.Manifest{
 			Kind:     "superset",
 			Category: contracts.CategorySkills,

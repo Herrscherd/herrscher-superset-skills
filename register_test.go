@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	contracts "github.com/Herrscherd/herrscher-contracts"
+	"github.com/Herrscherd/herrscher-contracts/plugin"
 )
 
 func cfgHome(path string) contracts.PluginConfig {
@@ -202,7 +203,7 @@ func TestEmbeddedSkills_Frontmatter(t *testing.T) {
 
 func TestRegistered(t *testing.T) {
 	var found int
-	for _, p := range contracts.Default.Plugins() {
+	for _, p := range plugin.Default.Plugins() {
 		if p.Manifest.Kind != "superset" {
 			continue
 		}
@@ -214,7 +215,7 @@ func TestRegistered(t *testing.T) {
 	}
 }
 
-func checkSkillsPlugin(tb testing.TB, p contracts.Plugin) {
+func checkSkillsPlugin(tb testing.TB, p plugin.Plugin) {
 	tb.Helper()
 	if p.Manifest.Category != contracts.CategorySkills {
 		tb.Fatalf("category is %q, want %q", p.Manifest.Category, contracts.CategorySkills)

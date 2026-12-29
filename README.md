@@ -11,7 +11,7 @@ about a tool that is not there is noise in every agent's context forever, so the
 skills factory refuses rather than shipping advice nobody can follow.
 
 Category: `contracts.CategorySkills`, skills only, no port. Registered by
-`contracts.Register` in `init()` under kind `superset`. It implements no port and
+`plugin.Register` in `init()` under kind `superset`. It implements no port and
 consumes none. Status: experimental.
 
 ## Install
